@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin — KAYI ELECTRONICS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --primary: #6c63ff; --dark: #0f0f0f; --light: #f4f4f8; --green: #2ed573; --red: #ff4757; --orange: #ffa502; }
+    body { font-family: 'Inter', sans-serif; background: var(--light); color: #111; }
+
+    /* LOGIN */
+    .login-screen { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: var(--dark); }
+    .login-box { background: white; padding: 40px; border-radius: 16px; width: 360px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+    .login-box img { height: 60px; margin-bottom: 16px; }
+    .login-box h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 6px; }
+    .login-box p { color: #888; font-size: 13px; margin-bottom: 24px; }
+    .login-box input { width: 100%; padding: 12px 16px; border: 1.5px solid #eee; border-radius: 10px; font-size: 14px; margin-bottom: 14px; outline: none; }
+    .login-box input:focus { border-color: var(--primary); }
+    .login-box button { width: 100%; background: var(--primary); color: white; border: none; padding: 13px; border-radius: 50px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .login-box button:hover { background: #574fd6; }
+    .login-error { color: var(--red); font-size: 12px; margin-top: 10px; display: none; }
+
+    /* DASHBOARD */
+    .dashboard { display: none; }
+    .topbar { background: var(--dark); color: white; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .topbar-left img { height: 36px; }
+    .topbar-left h1 { font-size: 1rem; font-weight: 800; }
+    .topbar-left span { font-size: 12px; color: #aaa; }
+    .logout-btn { background: none; border: 1.5px solid #444; color: #aaa; padding: 7px 16px; border-radius: 50px; cursor: pointer; font-size: 13px; transition: all 0.2s; }
+    .logout-btn:hover { border-color: var(--red); color: var(--red); }
+
+    .tabs { background: white; border-bottom: 1px solid #eee; display: flex; padding: 0 28px; }
+    .tab { padding: 14px 20px; font-size: 13px; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; color: #888; transition: all 0.2s; }
+    .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    .content { padding: 24px 28px; max-width: 1200px; margin: 0 auto; }
+
+    /* STATS */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+    .stat-box { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); border: 1px solid #eee; }
+    .stat-box .stat-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 12px; }
+    .stat-box h3 { font-size: 1.6rem; font-weight: 900; margin-bottom: 4px; }
+    .stat-box p { font-size: 12px; color: #888; }
+
+    /* TABLE */
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .section-header h2 { font-size: 1rem; font-weight: 800; }
+    .refresh-btn { background: var(--primary); color: white; border: none; padding: 8px 16px; border-radius: 50px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    table { width: 100%; background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); border-collapse: collapse; }
+    th { background: var(--dark); color: white; padding: 12px 16px; font-size: 12px; text-align: left; font-weight: 600; }
+    td { padding: 12px 16px; font-size: 13px; border-bottom: 1px solid #f5f5f5; vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafafa; }
+    .status-badge { padding: 4px 12px; border-radius: 50px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .status-pending { background: #fff3cd; color: #856404; }
+    .status-confirmed { background: #d1ecf1; color: #0c5460; }
+    .status-delivered { background: #d4edda; color: #155724; }
+    .status-cancelled { background: #f8d7da; color: #721c24; }
+    .action-btn { border: none; padding: 5px 12px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; margin-right: 4px; }
+    .btn-confirm { background: #d1ecf1; color: #0c5460; }
+    .btn-deliver { background: #d4edda; color: #155724; }
+    .btn-cancel { background: #f8d7da; color: #721c24; }
+    .btn-delete { background: #f8d7da; color: #721c24; }
+    .btn-read { background: #e8e4ff; color: var(--primary); }
+    .empty-state { text-align: center; padding: 60px; color: #aaa; font-size: 14px; }
+    .unread-dot { width: 8px; height: 8px; background: var(--red); border-radius: 50%; display: inline-block; margin-right: 6px; }
+    select.status-select { border: 1px solid #eee; border-radius: 6px; padding: 4px 8px; font-size: 12px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <img src="images/logo.png" alt="KAYI ELECTRONICS" onerror="this.style.display='none'"/>
+    <h2>Admin Panel</h2>
+    <p>KAYI ELECTRONICS — Kigali, Rwanda</p>
+    <input type="password" id="adminPass" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')login()"/>
+    <button onclick="login()"><i class="fa-solid fa-lock"></i> Login</button>
+    <p class="login-error" id="loginError">Wrong password. Try again.</p>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboard">
+  <div class="topbar">
+    <div class="topbar-left">
+      <img src="images/logo.png" alt="logo" onerror="this.style.display='none'"/>
+      <div>
+        <h1>KAYI ELECTRONICS</h1>
+        <span>Admin Dashboard</span>
+      </div>
+    </div>
+    <button class="logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('orders', this)"><i class="fa-solid fa-bag-shopping"></i> Orders</div>
+    <div class="tab" onclick="switchTab('messages', this)"><i class="fa-solid fa-envelope"></i> Messages</div>
+  </div>
+
+  <div class="content">
+    <!-- STATS -->
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <!-- ORDERS TAB -->
+    <div id="ordersTab">
+      <div class="section-header">
+        <h2><i class="fa-solid fa-bag-shopping"></i> All Orders</h2>
+        <button class="refresh-btn" onclick="loadOrders()"><i class="fa-solid fa-rotate"></i> Refresh</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Customer</th><th>Phone</th><th>Items</th><th>Total</th><th>Status</th><th>Date</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="ordersBody"></tbody>
+      </table>
+    </div>
+
+    <!-- MESSAGES TAB -->
+    <div id="messagesTab" style="display:none">
+      <div class="section-header">
+        <h2><i class="fa-solid fa-envelope"></i> Contact Messages</h2>
+        <button class="refresh-btn" onclick="loadMessages()"><i class="fa-solid fa-rotate"></i> Refresh</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Name</th><th>Phone</th><th>Interest</th><th>Message</th><th>Date</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="messagesBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+let token = localStorage.getItem('adminToken');
+
+async function login() {
+  const pass = document.getElementById('adminPass').value;
+  const res = await fetch('/api/admin/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password: pass })
+  });
+  const data = await res.json();
+  if (data.success) {
+    localStorage.setItem('adminToken', data.token);
+    token = data.token;
+    showDashboard();
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+  }
+}
+
+function logout() {
+  localStorage.removeItem('adminToken');
+  location.reload();
+}
+
+async function showDashboard() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+  await loadOrders();
+  await loadMessages();
+}
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('ordersTab').style.display = tab === 'orders' ? 'block' : 'none';
+  document.getElementById('messagesTab').style.display = tab === 'messages' ? 'block' : 'none';
+}
+
+async function loadOrders() {
+  const res = await fetch('/api/orders', { headers: { Authorization: `Bearer ${token}` } });
+  const orders = await res.json();
+  const tbody = document.getElementById('ordersBody');
+
+  const pending = orders.filter(o => o.status === 'pending').length;
+  const delivered = orders.filter(o => o.status === 'delivered').length;
+  const total = orders.reduce((s, o) => s + o.total, 0);
+
+  document.getElementById('statsGrid').innerHTML = `
+    <div class="stat-box"><div class="stat-icon" style="background:#e8e4ff;color:#6c63ff"><i class="fa-solid fa-bag-shopping"></i></div><h3>${orders.length}</h3><p>Total Orders</p></div>
+    <div class="stat-box"><div class="stat-icon" style="background:#fff3cd;color:#856404"><i class="fa-solid fa-clock"></i></div><h3>${pending}</h3><p>Pending Orders</p></div>
+    <div class="stat-box"><div class="stat-icon" style="background:#d4edda;color:#155724"><i class="fa-solid fa-check"></i></div><h3>${delivered}</h3><p>Delivered</p></div>
+    <div class="stat-box"><div class="stat-icon" style="background:#d1ecf1;color:#0c5460"><i class="fa-solid fa-money-bill"></i></div><h3>${total.toLocaleString()}</h3><p>Total Revenue (RWF)</p></div>
+  `;
+
+  if (!orders.length) { tbody.innerHTML = `<tr><td colspan="8" class="empty-state">No orders yet</td></tr>`; return; }
+
+  tbody.innerHTML = orders.map((o, i) => `
+    <tr>
+      <td>#${i + 1}</td>
+      <td><strong>${o.customerName}</strong><br/><small style="color:#888">${o.customerEmail || ''}</small></td>
+      <td>${o.customerPhone}</td>
+      <td>${o.items.map(it => `${it.name} ${it.storage || ''} x${it.qty}`).join('<br/>')}</td>
+      <td><strong>${o.total.toLocaleString()} RWF</strong></td>
+      <td><span class="status-badge status-${o.status}">${o.status}</span></td>
+      <td>${new Date(o.createdAt).toLocaleDateString()}</td>
+      <td>
+        ${o.status === 'pending' ? `<button class="action-btn btn-confirm" onclick="updateOrder('${o._id}','confirmed')">Confirm</button>` : ''}
+        ${o.status === 'confirmed' ? `<button class="action-btn btn-deliver" onclick="updateOrder('${o._id}','delivered')">Delivered</button>` : ''}
+        ${o.status !== 'cancelled' && o.status !== 'delivered' ? `<button class="action-btn btn-cancel" onclick="updateOrder('${o._id}','cancelled')">Cancel</button>` : ''}
+        <button class="action-btn btn-delete" onclick="deleteOrder('${o._id}')">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function updateOrder(id, status) {
+  await fetch(`/api/orders/${id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ status })
+  });
+  loadOrders();
+}
+
+async function deleteOrder(id) {
+  if (!confirm('Delete this order?')) return;
+  await fetch(`/api/orders/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
+  loadOrders();
+}
+
+async function loadMessages() {
+  const res = await fetch('/api/contact', { headers: { Authorization: `Bearer ${token}` } });
+  const messages = await res.json();
+  const tbody = document.getElementById('messagesBody');
+  if (!messages.length) { tbody.innerHTML = `<tr><td colspan="7" class="empty-state">No messages yet</td></tr>`; return; }
+  tbody.innerHTML = messages.map((m, i) => `
+    <tr>
+      <td>#${i + 1}</td>
+      <td>${!m.read ? '<span class="unread-dot"></span>' : ''}<strong>${m.name}</strong></td>
+      <td>${m.phone}</td>
+      <td>${m.interest || '—'}</td>
+      <td style="max-width:200px">${m.message}</td>
+      <td>${new Date(m.createdAt).toLocaleDateString()}</td>
+      <td>
+        ${!m.read ? `<button class="action-btn btn-read" onclick="markRead('${m._id}')">Mark Read</button>` : ''}
+        <button class="action-btn btn-delete" onclick="deleteMessage('${m._id}')">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function markRead(id) {
+  await fetch(`/api/contact/${id}`, { method: 'PATCH', headers: { Authorization: `Bearer ${token}` } });
+  loadMessages();
+}
+
+async function deleteMessage(id) {
+  if (!confirm('Delete this message?')) return;
+  await fetch(`/api/contact/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
+  loadMessages();
+}
+
+// Auto login if token exists
+if (token) showDashboard();
+</script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KAYI ELECTRONICS – iPhone Store</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce-bar">
+  <i class="fa-solid fa-truck-fast"></i> Free Delivery on Every Order in Kigali &nbsp;|&nbsp;
+  <i class="fa-solid fa-shield-halved"></i> 12-Month Warranty on All iPhones &nbsp;|&nbsp;
+  <i class="fa-brands fa-whatsapp"></i> Order via WhatsApp: +250 786 696 102 &nbsp;|&nbsp;
+  <i class="fa-solid fa-location-dot"></i> Kigali, Rwanda
+</div>
+
+<!-- TOP NAV -->
+<header class="topnav">
+  <div class="nav-left">
+    <div class="logo">
+      <img src="images/logo.png" alt="KAYI ELECTRONICS" style="height:40px;object-fit:contain;"/>
+      <span>KAYI <strong>ELECTRONICS</strong></span>
+    </div>
+    <div class="location-pill">
+      <i class="fa-solid fa-location-dot"></i>
+      <span>Deliver to <strong>Kigali, Rwanda</strong></span>
+    </div>
+  </div>
+
+  <div class="search-bar">
+    <select class="search-cat" id="searchCat">
+      <option value="all">All iPhones</option>
+      <option value="budget">Under 500k</option>
+      <option value="mid">500k – 1M</option>
+      <option value="premium">Above 1M</option>
+    </select>
+    <input type="text" id="searchInput" placeholder="Search iPhones…" oninput="liveSearch()"/>
+    <button onclick="liveSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+  </div>
+
+  <div class="nav-right">
+    <a href="#contact" class="nav-link"><i class="fa-solid fa-headset"></i><span>Support</span></a>
+    <button class="cart-btn" onclick="toggleCart()">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span>Cart</span>
+      <span class="cart-badge" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- SUB NAV -->
+<nav class="subnav">
+  <a href="#" onclick="filterSidebar('all')"><i class="fa-solid fa-border-all"></i> All Models</a>
+  <a href="#" onclick="filterSidebar('budget')">Budget Picks</a>
+  <a href="#" onclick="filterSidebar('mid')">Mid Range</a>
+  <a href="#" onclick="filterSidebar('premium')">Premium</a>
+  <a href="#about">About Us</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- HERO BANNER -->
+<div class="hero-banner">
+  <div class="hero-slide active" style="background: #000000">
+    <div class="hero-content">
+      <p class="hero-tag">Just Arrived</p>
+      <h1>iPhone 17 Series</h1>
+      <p class="hero-sub">The most powerful iPhone ever. Starting at 2,100,000 FCFA</p>
+      <div class="hero-actions">
+        <button onclick="filterSidebar('premium')" class="btn-primary">Shop Now</button>
+        <button onclick="openModal(26)" class="btn-outline">Learn More</button>
+      </div>
+    </div>
+    <img src="images/iphone 17 pro max black background.jpg" alt="iPhone 17 Pro Max"/>
+  </div>
+</div>
+
+<!-- DEALS STRIP -->
+<div class="deals-strip">
+  <div class="deal-card" onclick="filterSidebar('budget')">
+    <i class="fa-solid fa-tag"></i>
+    <div><strong>Budget Deals</strong><p>From 220,000 FCFA</p></div>
+  </div>
+  <div class="deal-card" onclick="filterSidebar('mid')">
+    <i class="fa-solid fa-fire"></i>
+    <div><strong>Best Sellers</strong><p>iPhone 13 & 14 Series</p></div>
+  </div>
+  <div class="deal-card" onclick="filterSidebar('premium')">
+    <i class="fa-solid fa-crown"></i>
+    <div><strong>Premium Range</strong><p>iPhone 15, 16 & 17</p></div>
+  </div>
+  <div class="deal-card" onclick="openModal(26)">
+    <i class="fa-solid fa-star"></i>
+    <div><strong>New Arrivals</strong><p>iPhone 17 Series</p></div>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout" id="products">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <h4>Category</h4>
+      <label><input type="radio" name="tier" value="all" checked onchange="filterSidebar('all')"/> All iPhones</label>
+      <label><input type="radio" name="tier" value="budget" onchange="filterSidebar('budget')"/> Under 500k</label>
+      <label><input type="radio" name="tier" value="mid" onchange="filterSidebar('mid')"/> 500k – 1M</label>
+      <label><input type="radio" name="tier" value="premium" onchange="filterSidebar('premium')"/> Above 1M</label>
+    </div>
+    <div class="sidebar-section">
+      <h4>Sort By</h4>
+      <label><input type="radio" name="sort" value="default" checked onchange="sortProducts('default')"/> Featured</label>
+      <label><input type="radio" name="sort" value="low" onchange="sortProducts('low')"/> Price: Low to High</label>
+      <label><input type="radio" name="sort" value="high" onchange="sortProducts('high')"/> Price: High to Low</label>
+      <label><input type="radio" name="sort" value="name" onchange="sortProducts('name')"/> Name A–Z</label>
+    </div>
+    <div class="sidebar-section">
+      <h4>Storage</h4>
+      <label><input type="checkbox" value="64GB" onchange="filterStorage()"/> 64GB</label>
+      <label><input type="checkbox" value="128GB" onchange="filterStorage()"/> 128GB</label>
+      <label><input type="checkbox" value="256GB" onchange="filterStorage()"/> 256GB</label>
+      <label><input type="checkbox" value="" onchange="filterStorage()"/> Standard</label>
+    </div>
+    <div class="sidebar-section">
+      <h4>Customer Rating</h4>
+      <label class="star-filter"><input type="radio" name="rating" value="0" checked onchange="filterRating(0)"/> All Ratings</label>
+      <label class="star-filter"><input type="radio" name="rating" value="4" onchange="filterRating(4)"/> ★★★★ & up</label>
+      <label class="star-filter"><input type="radio" name="rating" value="3" onchange="filterRating(3)"/> ★★★ & up</label>
+    </div>
+    <div class="sidebar-promo">
+      <i class="fa-solid fa-truck-fast"></i>
+      <p><strong>Free Delivery</strong><br/>On every order in Kigali</p>
+    </div>
+    <div class="sidebar-promo">
+      <i class="fa-solid fa-rotate-left"></i>
+      <p><strong>Easy Returns</strong><br/>7-day return policy</p>
+    </div>
+  </aside>
+
+  <!-- PRODUCT AREA -->
+  <div class="product-area">
+    <div class="product-toolbar">
+      <span id="resultCount">Showing all 28 products</span>
+      <div class="view-toggle">
+        <button id="gridViewBtn" class="view-btn active" onclick="setView('grid')"><i class="fa-solid fa-grip"></i></button>
+        <button id="listViewBtn" class="view-btn" onclick="setView('list')"><i class="fa-solid fa-list"></i></button>
+      </div>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+  <div class="about-inner">
+    <div class="about-text">
+      <p class="section-tag">About Us</p>
+      <h2>Why Shop at KAYI ELECTRONICS?</h2>
+      <p><strong>Free Delivery</strong> on every order — anywhere in Kigali!</p>
+      <ul class="about-list">
+        <li><i class="fa-solid fa-circle-check"></i> 100% Genuine Apple Products</li>
+        <li><i class="fa-solid fa-circle-check"></i> 12-Month Warranty on All Devices</li>
+        <li><i class="fa-solid fa-circle-check"></i> Fast & Reliable Delivery</li>
+        <li><i class="fa-solid fa-circle-check"></i> Dedicated After-Sales Support</li>
+        <li><i class="fa-solid fa-circle-check"></i> Secure WhatsApp Ordering</li>
+        <li><i class="fa-solid fa-circle-check"></i> Competitive & Transparent Pricing</li>
+      </ul>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card"><span>500+</span><p>Happy Customers</p></div>
+      <div class="stat-card"><span>28</span><p>iPhone Models</p></div>
+      <div class="stat-card"><span>4.9★</span><p>Average Rating</p></div>
+      <div class="stat-card"><span>10yrs</span><p>In Business</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <p class="section-tag">Get In Touch</p>
+      <h2>Contact KAYI ELECTRONICS</h2>
+      <p>Have questions? We're here to help you find the perfect iPhone.</p>
+      <div class="contact-items">
+        <div class="contact-item"><i class="fa-solid fa-phone"></i><div><strong>Phone</strong><p>+250 786 696 102</p></div></div>
+        <div class="contact-item"><i class="fa-brands fa-whatsapp"></i><div><strong>WhatsApp</strong><p>+250 786 696 102</p></div></div>
+        <div class="contact-item"><i class="fa-solid fa-envelope"></i><div><strong>Email</strong><p>Iradukundabertin26@gmail.com</p></div></div>
+        <div class="contact-item"><i class="fa-solid fa-location-dot"></i><div><strong>Address</strong><p>Kigali, Rwanda</p></div></div>
+        <div class="contact-item"><i class="fa-solid fa-clock"></i><div><strong>Hours</strong><p>Open 24/7 — Always Available</p></div></div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="submitForm(event)">
+      <h3>Send Us a Message</h3>
+      <div class="form-row">
+        <input type="text" placeholder="Full Name" required/>
+        <input type="tel" placeholder="Phone Number" required/>
+      </div>
+      <input type="email" placeholder="Email Address"/>
+      <select>
+        <option value="">I'm interested in…</option>
+        <option>iPhone X – XS Max</option>
+        <option>iPhone 11 Series</option>
+        <option>iPhone 12 Series</option>
+        <option>iPhone 13 Series</option>
+        <option>iPhone 14 Series</option>
+        <option>iPhone 15 Series</option>
+        <option>iPhone 16 Series</option>
+        <option>iPhone 17 Series</option>
+      </select>
+      <textarea placeholder="Your Message" rows="4" required></textarea>
+      <button type="submit"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-col">
+      <div class="footer-logo"><img src="images/logo.png" alt="KAYI ELECTRONICS" style="height:36px;object-fit:contain;vertical-align:middle;margin-right:8px;"/> KAYI ELECTRONICS</div>
+      <p>Your trusted Apple iPhone reseller. Genuine products, best prices, fast delivery.</p>
+      <div class="social-links">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://instagram.com/kayihura____store" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">iPhone X Series</a>
+      <a href="#">iPhone 11 Series</a>
+      <a href="#">iPhone 12 Series</a>
+      <a href="#">iPhone 13 Series</a>
+      <a href="#">iPhone 14 Series</a>
+      <a href="#">iPhone 15 Series</a>
+      <a href="#">iPhone 16 Series</a>
+      <a href="#">iPhone 17 Series</a>
+    </div>
+    <div class="footer-col">
+      <h4>Customer Service</h4>
+      <a href="#">Track My Order</a>
+      <a href="#">Return Policy</a>
+      <a href="#">Warranty Info</a>
+      <a href="#">Payment Methods</a>
+      <a href="#">Delivery Info</a>
+      <a href="#contact">Contact Support</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#about">About Us</a>
+      <a href="#">Careers</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <p>Get the latest deals and new arrivals straight to your inbox.</p>
+      <div class="newsletter">
+        <input type="email" placeholder="Your email address"/>
+        <button onclick="showToast('Subscribed! 🎉')">Subscribe</button>
+      </div>
+      <div class="payment-icons">
+        <i class="fa-brands fa-cc-visa"></i>
+        <i class="fa-brands fa-cc-mastercard"></i>
+        <i class="fa-brands fa-cc-paypal"></i>
+        <i class="fa-brands fa-whatsapp"></i>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 <strong>KAYI ELECTRONICS</strong>. All rights reserved.</p>
+    <p>Prices in FCFA. All products are genuine Apple devices.</p>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <h3><i class="fa-solid fa-cart-shopping"></i> Your Cart (<span id="cartCountSide">0</span>)</h3>
+    <button onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems"><p class="empty-cart"><i class="fa-solid fa-cart-shopping"></i><br/>Your cart is empty</p></div>
+  <div class="cart-foot">
+    <div class="cart-subtotal">Subtotal: <strong><span id="cartTotal">0</span> FCFA</strong></div>
+    <p class="cart-note"><i class="fa-solid fa-shield-halved"></i> Secure checkout via WhatsApp</p>
+    <button class="btn-whatsapp" onclick="checkout()"><i class="fa-brands fa-whatsapp"></i> Order via WhatsApp</button>
+    <button class="btn-clear" onclick="clearCart()">Clear Cart</button>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+<div class="product-modal" id="productModal">
+  <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+  <div class="modal-body" id="modalBody"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
